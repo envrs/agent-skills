@@ -6,7 +6,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/analysis-artifacts/SKILL.md",
-      "computedHash": "628c6667a4a6639b381d2eb2c88ce1eb35831075cc2da6280fccdfbdb46bd6df"
+      "computedHash": "f587e0d672b4f4b0ca3b16f5cde84cc3774fd30c48ed46c0d884d1cc1476f5ca"
     },
     "brandalf": {
       "source": "envrs/agent-skills",
@@ -27,14 +27,14 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/ci-fix/SKILL.md",
-      "computedHash": "f018f42ae403aaadc4ce2fae5b7abd85ae2399decfacdea9264b703ac0ed88ce"
+      "computedHash": "072c8b4ce5b3374cc5da232125aea778c9af80ec03f2cb0ca6f8925a30d6891d"
     },
     "cognix": {
       "source": "envrs/agent-skills",
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/cognix/SKILL.md",
-      "computedHash": "41df2ad0a736a25329a7e9f4b53b6d6a73ea9c4cf7048c4af3f8b499b7c46bef"
+      "computedHash": "ee49937aae86f2250b9dd6a5a6032c21cc8028d3e9cd374f17b7a781d665bd48"
     },
     "complain": {
       "source": "envrs/agent-skills",
@@ -62,7 +62,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/create-pull-request/SKILL.md",
-      "computedHash": "e36b3f15d1d21e98937e4d5a17d519c9a06479855eb475deae762c7b8ee134ea"
+      "computedHash": "2524920e71a7d59b51077061108158533de794f4e90b7eca0e363b1e2d9663cd"
     },
     "cross-critique": {
       "source": "envrs/agent-skills",
@@ -76,7 +76,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/dbt-model-index/SKILL.md",
-      "computedHash": "6ef514e10666f47063a72e1afa95d15df6ba609e5eb681053b4a9bca6efd805e"
+      "computedHash": "7c90317f5646fcba37e0989204b6abe89b4522962d4b18a8df4b76fe09829f1f"
     },
     "diagnose-ci-failures": {
       "source": "envrs/agent-skills",
@@ -90,7 +90,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/docs-update/SKILL.md",
-      "computedHash": "18dea14b784500351a23d3ddad62e97bfb4f5552a8f11060b5625f565abc16d6"
+      "computedHash": "8d375c03f0457e0c7d75e65bb8e475cfb608cd0250e548607087c16694b78faa"
     },
     "fix-errors": {
       "source": "envrs/agent-skills",
@@ -104,7 +104,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/github-bug-report-triage/SKILL.md",
-      "computedHash": "a75f19c5410d085353a577995dd36f7841f58c4e69e05837ea935095e621694e"
+      "computedHash": "13e417c1e09360fc1de0d8265d06a176d592bf3e8b4851fe9c3bd9d9c2edaafa"
     },
     "github-issue-dedupe": {
       "source": "envrs/agent-skills",
