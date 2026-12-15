@@ -9,7 +9,7 @@ SKILLS_CLI_VERSION="1.5.6"
 AGENT_SKILLS_SOURCE="nrelab/agent-skills"
 SKILLS_CLI_AGENTS="${COGNIX_AGENT_SKILLS_AGENTS:-universal}"
 # skills CLI agents that install into .agents/skills, the layout Cognix reads.
-SKILLS_CLI_VALID_AGENTS="amp cline codex cursor deepagents dexto firebender gemini-cli github-copilot kimi-cli opencode replit universal warp"
+SKILLS_CLI_VALID_AGENTS="amp cline codex cursor deepagents dexto firebender gemini-cli github-copilot kimi-cli opencode replit universal cognix"
 SKILLS_CLI_AGENT_ARGS=()
 AGENT_SKILL_SELECTOR="*"
 

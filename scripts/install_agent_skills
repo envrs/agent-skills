@@ -11,7 +11,7 @@ AGENT_SKILLS_REF="${COGNIX_AGENT_SKILLS_REF:-}"
 AGENT_SKILLS_REQUEST_SOURCE="${AGENT_SKILLS_SOURCE}"
 SKILLS_CLI_AGENTS="${COGNIX_AGENT_SKILLS_AGENTS:-universal}"
 # skills CLI agents that install into .agents/skills, the layout Cognix reads.
-SKILLS_CLI_VALID_AGENTS="amp cline codex cursor deepagents dexto firebender gemini-cli github-copilot kimi-cli opencode replit universal warp"
+SKILLS_CLI_VALID_AGENTS="amp cline codex cursor deepagents dexto firebender gemini-cli github-copilot kimi-cli opencode replit universal cognix"
 SKILLS_CLI_AGENT_ARGS=()
 AGENT_SKILL_SELECTOR="*"
 

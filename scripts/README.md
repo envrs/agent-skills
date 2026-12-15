@@ -59,7 +59,7 @@ With an explicit target, client repos pass the same installer flags they would p
 ```
 The resolver supports these development overrides:
 - `COGNIX_AGENT_SKILLS_REF=<git-ref>`: fetch scripts from a branch, tag, or commit in `nrelab/agent-skills`; also forwarded to the installer so missing-lock creation and interactive lock update checks use the same ref.
-- `COGNIX_AGENT_SKILLS_AGENTS=<agent> [<agent>...]`: skills CLI agents to target when creating or updating `skills-lock.json`. Only agents that install into `.agents/skills` are allowed (`amp`, `cline`, `codex`, `cursor`, `deepagents`, `dexto`, `firebender`, `gemini-cli`, `github-copilot`, `kimi-cli`, `opencode`, `replit`, `universal`, `warp`). Defaults to `universal`.
+- `COGNIX_AGENT_SKILLS_AGENTS=<agent> [<agent>...]`: skills CLI agents to target when creating or updating `skills-lock.json`. Only agents that install into `.agents/skills` are allowed (`amp`, `cline`, `codex`, `cursor`, `deepagents`, `dexto`, `firebender`, `gemini-cli`, `github-copilot`, `kimi-cli`, `opencode`, `replit`, `universal`, `cognix`). Defaults to `universal`.
 - `COGNIX_AGENT_SKILLS_SCRIPTS_DIR=/path/to/agent-skills/scripts`: execute scripts from a local checkout or worktree instead of fetching from GitHub.
 - `COGNIX_AGENT_SKILLS_RAW_BASE_URL=https://...`: override the raw URL base used by the resolver.
 ## Developing against these scripts from a client repo

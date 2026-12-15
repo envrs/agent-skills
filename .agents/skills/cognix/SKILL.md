@@ -14,7 +14,7 @@ Use the Cognix REST API and CLI to:
 
 ## Command Line
 
-The Cognix CLI is installed as `cognix `. To get help output, use `cognix help` or `cognix help <subcommand>`. Prefer `--output-format text` to review the response, or `--output-format json` to parse fields with jq. You can find more information at https://docs.cognix.dev/platform/cli.
+The Cognix CLI is installed as `cognix `. To get help output, use `cognix help` or `cognix help <subcommand>`. Prefer `--output-format text` to review the response, or `--output-format json` to parse fields with jq. You can find more information at https://docs.cognix.khulnasoft.com/platform/cli.
 
 The most important commands are:
 * `cognix agent run-cloud`: Spawn a new cloud agent. You can configure the prompt, model, environment, and other settings.
@@ -60,7 +60,7 @@ Cognix has a REST API for starting and inspecting cloud agents.
 
 All API requests require authentication using an API key. The user can generate API keys in their Cognix settings, on the `Platform` page (accessible via `{{cognix_url_scheme}}://settings/platform`).
 
-You can find the full OpenAPI specification here: https://docs.cognix.dev/platform/agent-api-and-sdk/agent.md
+You can find the full OpenAPI specification here: https://docs.cognix.khulnasoft.com/platform/agent-api-and-sdk/agent.md
 
 In addition, there are SDKs for:
 * TypeScript and JavaScript: https://www.npmjs.com/package/cognix-agent-sdk
