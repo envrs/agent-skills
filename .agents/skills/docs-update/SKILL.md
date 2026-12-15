@@ -12,7 +12,9 @@ Automatically review code changes and update user-facing documentation to keep i
 
 ### 1. Identify Significant Code Changes
 
-Determine which commits need documentation updates:
+If the user directly named the changes to document, use those first — for example, review the working-tree diff (`git diff`, `git diff --staged`, and untracked files) for an uncommitted feature — before falling back to commit history.
+
+Otherwise, determine which commits need documentation updates:
 
 - Find the default branch
 - Get recent commits (default: last 24 hours, or accept user-specified timeframe)

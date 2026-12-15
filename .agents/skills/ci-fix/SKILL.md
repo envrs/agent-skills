@@ -75,7 +75,7 @@ Create or update a dedicated fix branch:
 
 ```bash
 git checkout -b ci-fix/<original-branch>
-git add -A
+git add <fix-files>
 git commit -m "fix: resolve CI failure in <job-name>
 
 Co-Authored-By: Cognix <agent@khulnasoft.com>"
@@ -88,6 +88,7 @@ If the fix branch already exists, update it:
 git checkout ci-fix/<original-branch>
 git pull origin <original-branch>
 # make fixes
+git add <fix-files>
 git commit -m "fix: <description>
 
 Co-Authored-By: Cognix <agent@khulnasoft.com>"

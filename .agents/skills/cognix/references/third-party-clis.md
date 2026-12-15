@@ -60,7 +60,7 @@ Then call the report_pr tool with those values so the PR appears as an artifact.
 - **Recommended**: Add `printenv OPENAI_API_KEY | codex login --with-api-key` as an environment setup command so authentication happens automatically before the agent starts.
 - **Non-interactive mode**: `codex exec "<prompt>"`
 - **Regional endpoint**: Set `OPENAI_BASE_URL` if needed (e.g. `https://us.api.openai.com/v1`).
-- **Useful flags**: `--full-auto`, `--sandbox workspace-write`, `--json`, `--skip-git-repo-check`
+- **Useful flags**: `--sandbox workspace-write`, `--approve-for-me`, `--json`, `--skip-git-repo-check`
 
 ### Cognix secret
 
@@ -79,7 +79,7 @@ Then run: codex exec "Refactor the utils module to reduce duplication"
 
 ```
 Authenticate Codex: printenv OPENAI_API_KEY | codex login --with-api-key
-Then run: codex exec --full-auto "Create a branch, fix the bug, commit, push, and create a PR. Print the PR URL and branch name."
+Then run: codex exec --sandbox workspace-write "Create a branch, fix the bug, commit, push, and create a PR. Print the PR URL and branch name."
 After Codex finishes, parse the PR URL and branch name from its output and call report_pr.
 ```
 
@@ -178,14 +178,14 @@ After Copilot finishes, parse the PR URL and branch from the output and call rep
 
 - **Install**: `curl -fsSL https://opencode.ai/install | bash` (or via binary release)
 - **Auth**: Uses provider-specific API keys via environment variables (e.g. `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`). Also reads from `.env` files. Run `opencode auth login` to configure interactively.
-- **Non-interactive mode**: `opencode run "<prompt>"` or `opencode -p "<prompt>"`
-- **Useful flags**: `-f json` (JSON output), `-q` (quiet/no spinner)
+- **Non-interactive mode**: `opencode run "<prompt>"`
+- **Useful flags**: `--format json` (JSON output)
 - **Not preinstalled** in Cognix images. Install via setup commands.
 
 ### Example prompt
 
 ```
-Run: opencode run "Explain the architecture of this project" -q
+Run: opencode run "Explain the architecture of this project"
 ```
 
 ---
@@ -209,5 +209,5 @@ Run: opencode run "Explain the architecture of this project" -q
 | Gemini CLI | `gemini` | `GEMINI_API_KEY` | `-p` | Yes |
 | Amp | `amp` | `AMP_API_KEY` | `-x` | No |
 | Copilot CLI | `copilot` | `GH_TOKEN` / `GITHUB_TOKEN` | `-p` | No |
-| OpenCode | `opencode` | Provider-specific | `run` / `-p` | No |
+| OpenCode | `opencode` | Provider-specific | `run` | No |
 | Droid | `droid` | N/A (interactive login) | `exec` | No |

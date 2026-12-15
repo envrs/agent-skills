@@ -83,10 +83,11 @@ b) Create Dockerfile
    - Focus: language runtimes, system packages, global tools
    - NOT project-specific dependencies
    - Propose Dockerfile, get confirmation
-   - Build and tag as `cognix-env:<repo_name>`
+   - Build and tag as `<dockerhub-username>/cognix-env:<repo_name>` using a Docker Hub namespace you control
 c) Build for AMD64/x86_64 architecture
-d) Push to Docker Hub: `docker push`
+d) Push to Docker Hub: `docker push <dockerhub-username>/cognix-env:<repo_name>`
    - Use `docker login` if needed
+   - Use the same full image name for the `--docker-image` argument in step 8
 
 ## Phase 2: Code Fetching
 
@@ -150,7 +151,7 @@ Run `<candidate> --version` to confirm availability.
 
 **Command:**
 ```bash
-cognix environment create \
+<candidate> environment create \
   --name <repo_name> \
   --docker-image <selected_image> \
   --repo <owner/repo> \
@@ -170,7 +171,7 @@ Provide:
 - "Environment with <environment_uid> is now ready to be used with your integrations!"
 - Demo command:
   ```bash
-  cognix integration create [provider] --environment <environment_uid>
+  <candidate> integration create [provider] --environment <environment_uid>
   ```
   where [provider] = linear or slack. Add `--help` for details.
 - If warning about public repos with GitHub auth URL: "Warning: the following repos will only be read-only access for this environment: <repos>. If you want more access, authorize with GitHub at this link: <URL>"

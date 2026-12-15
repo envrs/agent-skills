@@ -58,7 +58,7 @@ $ cognix secret create JIRA_API_KEY --team --value-file jira_key.txt --descripti
 
 Cognix has a REST API for starting and inspecting cloud agents.
 
-All API requests require authentication using an API key. The user can generate API keys in their Cognix settings, on the `Platform` page (accessible via `{{cognix_url_scheme}}://settings/platform`).
+All API requests require authentication using an API key. The user can generate API keys in their Cognix settings, on the `Platform` page of their deployment (e.g. `https://<your-cognix-host>/settings/platform`).
 
 You can find the full OpenAPI specification here: https://docs.cognix.khulnasoft.com/platform/agent-api-and-sdk/agent.md
 
@@ -70,8 +70,10 @@ All SDKs have sync and async support, and documentation at the links above.
 
 ### API Examples
 
+Set `COGNIX_SERVER_URL` to your deployment's base URL (e.g. `https://<your-cognix-host>`) before running these:
+
 ```sh
-curl -L -X POST {{cognix_server_url}}/api/v1/agent/run \
+curl -L -X POST "${COGNIX_SERVER_URL}/api/v1/agent/run" \
     --header 'Authorization: Bearer YOUR_API_KEY' \
     --header 'Content-Type: application/json' \
     --data '{
@@ -83,7 +85,7 @@ curl -L -X POST {{cognix_server_url}}/api/v1/agent/run \
 ```
 
 ```sh
-curl -L -X GET {{cognix_server_url}}/api/v1/agent/runs/5972cca4-a410-42af-930a-e56bc23e07ac \
+curl -L -X GET "${COGNIX_SERVER_URL}/api/v1/agent/runs/5972cca4-a410-42af-930a-e56bc23e07ac" \
     --header 'Authorization: Bearer YOUR_API_KEY' \
     --header 'Content-Type: application/json'
 ```
@@ -131,7 +133,9 @@ jobs:
           cognix_api_key: ${{ secrets.COGNIX_API_KEY }}
           profile: ${{ vars.COGNIX_AGENT_PROFILE || '' }}
       - name: Use Agent Output
-        run: echo "${{ steps.agent.outputs.agent_output }}"
+        env:
+          AGENT_OUTPUT: ${{ steps.agent.outputs.agent_output }}
+        run: echo "$AGENT_OUTPUT"
 ```
 
 ### Common Patterns

@@ -15,6 +15,7 @@ Evaluate GitHub issues for bug reports only. Determine if they contain sufficien
 **Check for existing templates:**
 - `.github/ISSUE_TEMPLATE/bug_report.md`
 - `.github/ISSUE_TEMPLATE/bug_report.yml`
+- `.github/ISSUE_TEMPLATE/*.yml` (e.g., `bug.yml` — when several YAML forms exist, pick the one for bug reports)
 - `.github/ISSUE_TEMPLATE/*.md`
 - `.github/ISSUE_TEMPLATE.md`
 - `ISSUE_TEMPLATE.md`

@@ -408,6 +408,14 @@ prepare_updated_lock_candidate() {
     return 1
   fi
 
+  if grep -q "Failed to install" "${update_output}"; then
+    if [[ "${QUIET}" -ne 1 ]]; then
+      echo "warning: skills CLI reported partial installation failures for ${AGENT_SKILLS_REQUEST_SOURCE}; continuing with the existing skills-lock.json." >&2
+    fi
+    rm -rf "${temp_dir}"
+    return 1
+  fi
+
   if [[ ! -f "${temp_dir}/skills-lock.json" ]]; then
     if [[ "${QUIET}" -ne 1 ]]; then
       echo "warning: agent skills update check did not produce a candidate skills-lock.json; continuing with the existing lock." >&2
@@ -516,10 +524,26 @@ AGENT_SKILLS_already_up_to_date_without_target() {
 }
 
 install_project_from_source() {
-  (
+  local add_log=""
+
+  add_log="$(mktemp "${TMPDIR:-/tmp}/agent-skills-add.XXXXXX")"
+  if ! (
     cd "${REPO_ROOT}"
     npx --yes "skills@${SKILLS_CLI_VERSION}" add "${AGENT_SKILLS_REQUEST_SOURCE}" -a "${SKILLS_CLI_AGENT_ARGS[@]}" -s "${AGENT_SKILL_SELECTOR}" -y --copy
-  ) < /dev/null
+  ) < /dev/null > "${add_log}" 2>&1; then
+    cat "${add_log}" >&2
+    rm -f "${add_log}"
+    return 1
+  fi
+  cat "${add_log}"
+
+  if grep -q "Failed to install" "${add_log}"; then
+    rm -f "${add_log}"
+    rm -f -- "${REPO_ROOT}/skills-lock.json"
+    echo "error: skills CLI reported partial installation failures; removed the incomplete skills-lock.json so the next run retries a full install." >&2
+    return 1
+  fi
+  rm -f "${add_log}"
 }
 
 install_project_from_lock() {

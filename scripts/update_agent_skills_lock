@@ -114,11 +114,19 @@ TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/agent-skills-lock.XXXXXX")"
 cp "${LOCK_FILE}" "${TEMP_DIR}/skills-lock.json"
 git -C "${TEMP_DIR}" init --quiet
 
+ADD_LOG="${TEMP_DIR}/skills-add.log"
 if ! (
   cd "${TEMP_DIR}"
   npx --yes "skills@${SKILLS_CLI_VERSION}" add "${AGENT_SKILLS_SOURCE}" -a "${SKILLS_CLI_AGENT_ARGS[@]}" -s "${AGENT_SKILL_SELECTOR}" -y --copy
-) < /dev/null; then
+) < /dev/null > "${ADD_LOG}" 2>&1; then
+  cat "${ADD_LOG}" >&2
   echo "error: failed to generate an updated skills-lock.json from ${AGENT_SKILLS_SOURCE}." >&2
+  exit 1
+fi
+cat "${ADD_LOG}"
+
+if grep -q "Failed to install" "${ADD_LOG}"; then
+  echo "error: skills CLI reported partial installation failures; refusing to update ${LOCK_FILE}." >&2
   exit 1
 fi
 

@@ -18,7 +18,7 @@ description: Generate reproducible analysis artifacts — SQL queries, Python vi
 At the start of every analysis:
 
 - Create a new directory in the `analyses` folder, named according to the existing pattern there
-- Create subdirectories: `/assets/queries` and `/assets/visualizations`
+- Create subdirectories: `assets/queries` and `assets/visualizations`
 - Create a `README.md` at the root of the new directory — this is the main readable document for the analysis
 
 ### 2. Plan the analysis
@@ -43,8 +43,8 @@ Once the plan is approved:
 
 For every material step in the analysis:
 
-- **SQL query artifact**: For any BigQuery query that powers a visualization, summary, or key insight, save a `.sql` file in `/assets/queries/` with a descriptive name and a comment block explaining the query's purpose. Only create the file after you're satisfied with the results. Skip trivial or one-off lookup queries.
-- **Visualization or table artifact**: For each key insight, assess whether it's best conveyed through a chart or a table. Lean toward visualizations. If a visualization, write a Python script to generate it and save both the script and the output image to `/assets/visualizations/` with descriptive names. If a table, save it as a `.csv` in `/assets/visualizations/`.
+- **SQL query artifact**: For any BigQuery query that powers a visualization, summary, or key insight, save a `.sql` file in `assets/queries/` with a descriptive name and a comment block explaining the query's purpose. Only create the file after you're satisfied with the results. Skip trivial or one-off lookup queries.
+- **Visualization or table artifact**: For each key insight, assess whether it's best conveyed through a chart or a table. Lean toward visualizations. If a visualization, write a Python script to generate it and save both the script and the output image to `assets/visualizations/` with descriptive names. If a table, save it as a `.csv` in `assets/visualizations/`.
 
 ### 5. Overwriting artifacts
 
@@ -62,8 +62,8 @@ When the analysis is complete (either at the end of the plan or when the user as
 
 - Summarize each step and sub-question in logical document sections
 - Be crisp and concise — avoid unnecessary verbosity
-- Embed saved viz images from `/assets/visualizations/` where appropriate
-- Generate markdown tables from `.csv` files in `/assets/visualizations/`
+- Embed saved viz images from `assets/visualizations/` where appropriate
+- Generate markdown tables from `.csv` files in `assets/visualizations/`
 - Include a small reference hyperlink to the associated query file in each section
 - Add a **TL;DR** section near the top (after Problem Statement, before Cohorts Definition)
 - Add a **Key Takeaways** section at the end

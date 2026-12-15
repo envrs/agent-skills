@@ -25,6 +25,12 @@ jobs:
             repository_name: cognix-server
             base_branch: develop
     steps:
+      - name: Require main ref
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "This workflow only runs against main; dispatched ref was ${GITHUB_REF}." >&2
+          exit 1
+
       - name: Check out agent-skills
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:

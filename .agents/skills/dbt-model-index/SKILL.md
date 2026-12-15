@@ -15,7 +15,9 @@ description: Provide a lookup index of dbt models (BigQuery tables) to guide que
 
 This skill is a curated index of your dbt models. Each entry describes a model (a BigQuery table), what it contains, and what types of questions it is best suited to answer.
 
-To customize this index for your project:
+Do not edit this installed `SKILL.md` to customize the index — global installs replace it on update and verify it against `skills-lock.json`. Instead, store your project-specific index in a separate project-owned file (for example `docs/dbt-model-index.md`) or a small companion skill in the repository, and read that file when using this skill.
+
+To build that project index:
 - Organize models into logical domain sections (e.g., Users, Activity, Revenue, Events)
 - For each model, include: the table name, a 1–2 sentence description of its grain and content, and "Useful for:" bullets covering common query patterns
 - Note key join keys, standard filters, and partition fields where relevant

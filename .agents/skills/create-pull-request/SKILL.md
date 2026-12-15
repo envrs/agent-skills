@@ -40,8 +40,10 @@ Look for skills with descriptions containing:
 - "CI" or "ci-fix" (e.g., fixing CI failures)
 - "testing" or "test" (e.g., running tests, webapp-testing)
 
+Invoke a skill only when its own trigger and prerequisites apply to this request. For an ordinary first PR, do not invoke `review-pr` unless `pr_diff.txt` and `review.json` artifacts exist, and never invoke `create-pull-request` itself as a prerequisite.
+
 If such skills exist, invoke them before proceeding with PR creation. For example:
-- If a `ci-fix` skill exists and CI is failing, use it to diagnose and fix issues
+- If a `ci-fix` skill exists and CI is failing, use it to diagnose and fix issues. `ci-fix` pushes fixes to a separate `ci-fix/<original-branch>` branch; after it finishes, return to the requested branch and incorporate the fix there before continuing. If that cannot be done, ask the user how to deliver the fix. Ensure any later PR lookup targets the requested branch so a duplicate PR is not created.
 - If a `web-design-guidelines` skill exists for UI changes, use it to review the changes
 - If a testing skill exists, use it to ensure tests pass
 
@@ -91,12 +93,12 @@ Ensure you're not on `main` or `master`. If so, ask the user to create or switch
 git remote show origin | grep "HEAD branch"
 ```
 
-This is typically `main` or `master`.
+This is typically `main` or `master`. Use this discovered base branch as `<base-branch>` in all subsequent commands.
 
 ### 3. Analyze recent commits relevant to this PR
 
 ```bash
-git log origin/main..HEAD --oneline --no-decorate
+git log origin/<base-branch>..HEAD --oneline --no-decorate
 ```
 
 Review these commits to understand:
@@ -107,7 +109,7 @@ Review these commits to understand:
 ### 4. Review the diff
 
 ```bash
-git diff origin/main..HEAD --stat
+git diff origin/<base-branch>..HEAD --stat
 ```
 
 This shows which files changed and helps identify the type of change.
@@ -198,12 +200,12 @@ Before creating the PR, consider these best practices:
 1. **Rebase on latest main** (if needed):
    ```bash
    git fetch origin
-   git rebase origin/main
+   git rebase origin/<base-branch>
    ```
 
 2. **Squash if appropriate**: If there are many small "WIP" commits, consider interactive rebase:
    ```bash
-   git rebase -i origin/main
+   git rebase -i origin/<base-branch>
    ```
    Only suggest this if commits appear messy and the user is comfortable with rebasing.
 
@@ -254,12 +256,12 @@ Decide whether to create a draft PR or a regular PR based on the following:
 
 For a regular PR:
 ```bash
-gh pr create --title "PR_TITLE" --body "PR_BODY" --base main
+gh pr create --title "PR_TITLE" --body "PR_BODY" --base <base-branch>
 ```
 
 For a draft PR:
 ```bash
-gh pr create --title "PR_TITLE" --body "PR_BODY" --base main --draft
+gh pr create --title "PR_TITLE" --body "PR_BODY" --base <base-branch> --draft
 ```
 
 ## Post-Creation
@@ -293,7 +295,7 @@ Tests and linting will run automatically. Monitor the checks to ensure they pass
 
 ### Common Issues
 
-1. **No commits ahead of main**: The branch has no changes to submit
+1. **No commits ahead of the base branch**: The branch has no changes to submit
    - Ask if the user meant to work on a different branch
 
 2. **Branch not pushed**: Remote doesn't have the branch
