@@ -34,7 +34,7 @@
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/cognix/SKILL.md",
-      "computedHash": "c406e077ec2194b1e660b580e7483df722d0179da30edcc212c94b793a060f61"
+      "computedHash": "41df2ad0a736a25329a7e9f4b53b6d6a73ea9c4cf7048c4af3f8b499b7c46bef"
     },
     "complain": {
       "source": "envrs/agent-skills",
@@ -106,12 +106,26 @@
       "skillPath": ".agents/skills/github-bug-report-triage/SKILL.md",
       "computedHash": "a75f19c5410d085353a577995dd36f7841f58c4e69e05837ea935095e621694e"
     },
+    "github-issue-dedupe": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/github-issue-dedupe/SKILL.md",
+      "computedHash": "2913e021fa44f6f6e82413426833c8094bef3596f1429abca0f3cfe943fb2e94"
+    },
     "implement-specs": {
       "source": "envrs/agent-skills",
       "ref": "add-cognix-agent-and-lock",
       "sourceType": "github",
       "skillPath": ".agents/skills/implement-specs/SKILL.md",
       "computedHash": "bd2787a63cfdc917275769ef2d9c7adc701cfaf1a74344b3a6248d4116a8923e"
+    },
+    "mcp-builder": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/mcp-builder/SKILL.md",
+      "computedHash": "c49173cc0da3624089e240de33eea0965d5f079a103de4671e17de2f7c54df63"
     },
     "merge-risk": {
       "source": "envrs/agent-skills",
@@ -190,6 +204,20 @@
       "skillPath": ".agents/skills/scan-new-specs/SKILL.md",
       "computedHash": "f90da664bf8271a439b550bd558f1a626bc109a982b97d7d6ad46d9d9931dfa0"
     },
+    "scheduler": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/scheduler/SKILL.md",
+      "computedHash": "335fc57b571349cec9255ca12fc28fe9b6185d1c989a7d042665c8a6ae8cb563"
+    },
+    "seo-aeo-audit": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/seo-aeo-audit/SKILL.md",
+      "computedHash": "56caca669dcdfc3dc5ff3d292afac44d10e9d1c859ad88b0ec88c8d7965707bc"
+    },
     "skill-doctor": {
       "source": "envrs/agent-skills",
       "ref": "add-cognix-agent-and-lock",
@@ -211,6 +239,13 @@
       "skillPath": ".agents/skills/suggestion-box/SKILL.md",
       "computedHash": "08b163ae8c8f0a64f698d71f1a4ef23413c52f12f3fa06f0734aa3b73dc5fb07"
     },
+    "terraform-style-check": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/terraform-style-check/SKILL.md",
+      "computedHash": "ba3546119fe9fa584fcc3b43acae8b577c5a22796c0daa818d0be4c9581cb819"
+    },
     "update-skill": {
       "source": "envrs/agent-skills",
       "ref": "add-cognix-agent-and-lock",
@@ -224,6 +259,27 @@
       "sourceType": "github",
       "skillPath": ".agents/skills/validate-changes-match-specs/SKILL.md",
       "computedHash": "75d1c98a1e7f369440e39f4571ef04e27931a3099e3663f3f339bb1822f472b1"
+    },
+    "web-accessibility-audit": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/web-accessibility-audit/SKILL.md",
+      "computedHash": "f2a9648c79c3316f952edd2b00fe39d6a563ab2f085a22a4dedf43bd8af5c6e5"
+    },
+    "web-performance-audit": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/web-performance-audit/SKILL.md",
+      "computedHash": "354e76d8dd6695f759a6be195859240778bcbfe59c5798edc182c4f809d97555"
+    },
+    "webapp-testing": {
+      "source": "envrs/agent-skills",
+      "ref": "add-cognix-agent-and-lock",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/webapp-testing/SKILL.md",
+      "computedHash": "08b4a6dd87b5fadd3d7686f020f04fabb439ba76ba636b0d7b772f06436d8ae2"
     },
     "write-feature-docs": {
       "source": "envrs/agent-skills",
